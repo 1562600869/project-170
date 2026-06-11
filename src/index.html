@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox 水平垂直居中布局 — 使用文档</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="doc-wrapper">
+
+  <!-- ====== 标题 ====== -->
+  <h1>Flexbox 水平垂直居中布局 — 使用文档</h1>
+  <p>本文档介绍如何通过 Flexbox 快速实现容器内元素的水平与垂直居中，包含父容器与子元素的 class 命名规范、核心属性说明以及可运行的示例。</p>
+
+  <!-- ====== 1. 概述 ====== -->
+  <h2>1. 概述</h2>
+  <p>Flexbox（弹性盒模型）是 CSS3 中用于一维布局的强大工具。要实现容器内内容的水平垂直居中，只需在父容器上设置三个关键属性：</p>
+  <ul>
+    <li><code class="inline">display: flex</code> — 启用弹性布局</li>
+    <li><code class="inline">justify-content: center</code> — 主轴方向居中（默认为水平方向）</li>
+    <li><code class="inline">align-items: center</code> — 交叉轴方向居中（默认为垂直方向）</li>
+  </ul>
+
+  <!-- ====== 2. Class 命名规范 ====== -->
+  <h2>2. Class 命名规范</h2>
+
+  <h3>2.1 父容器：<code class="inline">.flex-center</code></h3>
+  <p>父容器使用 <code class="inline">.flex-center</code> 作为 class 名称。该 class 负责开启 Flex 布局并设置两个居中属性。</p>
+
+  <h3>2.2 子元素：<code class="inline">.flex-item</code></h3>
+  <p>子元素使用 <code class="inline">.flex-item</code> 作为 class 名称。子元素本身无需设置额外的 Flex 属性，居中效果完全由父容器控制。</p>
+
+  <div class="tip-box">
+    <strong>提示：</strong>子元素的宽高、内边距等样式可根据实际需求自由设置，不会影响居中行为。
+  </div>
+
+  <!-- ====== 3. 核心属性详解 ====== -->
+  <h2>3. 核心属性详解</h2>
+
+  <h3>3.1 <code class="inline">display: flex</code></h3>
+  <p>将元素声明为 Flex 容器，其直接子元素自动成为 Flex 项目（flex items）。这是使用 Flexbox 布局的前提条件。</p>
+
+  <h3>3.2 <code class="inline">justify-content</code></h3>
+  <p>控制 Flex 项目在<strong>主轴</strong>（默认为水平方向）上的对齐方式。</p>
+
+  <table class="prop-table">
+    <thead>
+      <tr>
+        <th>值</th>
+        <th>行为</th>
+        <th>适用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="inline">flex-start</code></td>
+        <td>项目靠主轴起点对齐（默认值）</td>
+        <td>左对齐布局</td>
+      </tr>
+      <tr>
+        <td><code class="inline">center</code></td>
+        <td>项目在主轴居中排列</td>
+        <td>水平居中 ✅ 本文档使用此值</td>
+      </tr>
+      <tr>
+        <td><code class="inline">flex-end</code></td>
+        <td>项目靠主轴终点对齐</td>
+        <td>右对齐布局</td>
+      </tr>
+      <tr>
+        <td><code class="inline">space-between</code></td>
+        <td>首尾项目贴边，中间均匀分布</td>
+        <td>导航栏、工具栏</td>
+      </tr>
+      <tr>
+        <td><code class="inline">space-around</code></td>
+        <td>每个项目两侧空间相等</td>
+        <td>均匀分布（两端有间距）</td>
+      </tr>
+      <tr>
+        <td><code class="inline">space-evenly</code></td>
+        <td>所有间距完全相等</td>
+        <td>完全均匀分布</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 <code class="inline">align-items</code></h3>
+  <p>控制 Flex 项目在<strong>交叉轴</strong>（默认为垂直方向）上的对齐方式。</p>
+
+  <table class="prop-table">
+    <thead>
+      <tr>
+        <th>值</th>
+        <th>行为</th>
+        <th>适用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="inline">stretch</code></td>
+        <td>项目拉伸填满交叉轴（默认值）</td>
+        <td>等高列布局</td>
+      </tr>
+      <tr>
+        <td><code class="inline">center</code></td>
+        <td>项目在交叉轴居中</td>
+        <td>垂直居中 ✅ 本文档使用此值</td>
+      </tr>
+      <tr>
+        <td><code class="inline">flex-start</code></td>
+        <td>项目靠交叉轴起点对齐</td>
+        <td>顶部对齐</td>
+      </tr>
+      <tr>
+        <td><code class="inline">flex-end</code></td>
+        <td>项目靠交叉轴终点对齐</td>
+        <td>底部对齐</td>
+      </tr>
+      <tr>
+        <td><code class="inline">baseline</code></td>
+        <td>项目按文本基线对齐</td>
+        <td>不同字号文本对齐</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ====== 4. CSS 代码 ====== -->
+  <h2>4. CSS 代码</h2>
+  <p>以下是 <code class="inline">.flex-center</code> 与 <code class="inline">.flex-item</code> 的完整 CSS 定义：</p>
+
+  <div class="code-block">
+    <span class="comment">/* 父容器 — 开启 Flex 并设置双轴居中 */</span><br>
+    <span class="selector">.flex-center</span> {<br>
+    &nbsp;&nbsp;<span class="property">display</span>: <span class="value">flex</span>;<br>
+    &nbsp;&nbsp;<span class="property">justify-content</span>: <span class="value">center</span>;&nbsp;&nbsp;<span class="comment">/* 主轴（水平）居中 */</span><br>
+    &nbsp;&nbsp;<span class="property">align-items</span>: <span class="value">center</span>;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">/* 交叉轴（垂直）居中 */</span><br>
+    }<br><br>
+    <span class="comment">/* 子元素 — 无需额外 flex 属性 */</span><br>
+    <span class="selector">.flex-item</span> {<br>
+    &nbsp;&nbsp;<span class="comment">/* 居中由父容器控制，此处可自由设置子元素样式 */</span><br>
+    }
+  </div>
+
+  <!-- ====== 5. HTML 结构 ====== -->
+  <h2>5. HTML 使用方式</h2>
+
+  <h3>5.1 单个子元素居中</h3>
+  <p>最基本的用法：将一个子元素放置在 <code class="inline">.flex-center</code> 容器中，实现完全居中。</p>
+
+  <div class="code-block">
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-center"</span><span class="tag">&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-item"</span><span class="tag">&gt;</span>居中内容<span class="tag">&lt;/div&gt;</span><br>
+    <span class="tag">&lt;/div&gt;</span>
+  </div>
+
+  <div class="demo-section">
+    <div class="demo-label">▼ 实时效果演示</div>
+    <div class="flex-center demo-container fixed-height">
+      <div class="flex-item demo-item">居中内容</div>
+    </div>
+  </div>
+
+  <h3>5.2 多个子元素居中</h3>
+  <p>当容器内包含多个 <code class="inline">.flex-item</code> 子元素时，所有子元素将在容器中心位置水平排列并垂直居中。</p>
+
+  <div class="code-block">
+    <span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-center"</span><span class="tag">&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-item"</span><span class="tag">&gt;</span>项目 A<span class="tag">&lt;/div&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-item"</span><span class="tag">&gt;</span>项目 B<span class="tag">&lt;/div&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-item"</span><span class="tag">&gt;</span>项目 C<span class="tag">&lt;/div&gt;</span><br>
+    <span class="tag">&lt;/div&gt;</span>
+  </div>
+
+  <div class="demo-section">
+    <div class="demo-label">▼ 实时效果演示</div>
+    <div class="flex-center demo-container fixed-height">
+      <div class="flex-item demo-item">项目 A</div>
+      <div class="flex-item demo-item">项目 B</div>
+      <div class="flex-item demo-item">项目 C</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>注意：</strong>多个子元素默认会紧密排列在一起，子元素之间不会自动产生间距。关于多子元素间距的处理方式，本文档暂不涉及，请参阅进阶文档。
+  </div>
+
+  <!-- ====== 6. 完整示例 ====== -->
+  <h2>6. 完整可运行示例</h2>
+  <p>以下为一个独立可运行的完整代码片段，可直接保存为 <code class="inline">.html</code> 文件在浏览器中打开：</p>
+
+  <div class="code-block">
+    <span class="tag">&lt;!DOCTYPE html&gt;</span><br>
+    <span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="string">"zh-CN"</span><span class="tag">&gt;</span><br>
+    <span class="tag">&lt;head&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="string">"UTF-8"</span><span class="tag">&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>Flexbox 居中示例<span class="tag">&lt;/title&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;style&gt;</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="selector">.flex-center</span> {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">display</span>: <span class="value">flex</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">justify-content</span>: <span class="value">center</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">align-items</span>: <span class="value">center</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">height</span>: <span class="value">100vh</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="selector">.flex-item</span> {<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">padding</span>: <span class="value">20px 40px</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">background</span>: <span class="value">#5c6bc0</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">color</span>: <span class="value">#fff</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">border-radius</span>: <span class="value">8px</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="property">font-size</span>: <span class="value">18px</span>;<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;}<br>
+    &nbsp;&nbsp;<span class="tag">&lt;/style&gt;</span><br>
+    <span class="tag">&lt;/head&gt;</span><br>
+    <span class="tag">&lt;body&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-center"</span><span class="tag">&gt;</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="attr">class=</span><span class="string">"flex-item"</span><span class="tag">&gt;</span>Hello, Flexbox!<span class="tag">&lt;/div&gt;</span><br>
+    &nbsp;&nbsp;<span class="tag">&lt;/div&gt;</span><br>
+    <span class="tag">&lt;/body&gt;</span><br>
+    <span class="tag">&lt;/html&gt;</span>
+  </div>
+
+  <!-- ====== 7. 常见问题 ====== -->
+  <h2>7. 常见问题</h2>
+
+  <h3>Q：为什么内容没有垂直居中？</h3>
+  <p>最常见的原因是父容器没有明确的高度。Flex 容器的 <code class="inline">align-items: center</code> 需要容器在交叉轴方向有可用空间。解决方法：</p>
+  <ul>
+    <li>为父容器设置固定高度，如 <code class="inline">height: 300px</code></li>
+    <li>或使用视口高度 <code class="inline">height: 100vh</code> 实现全页居中</li>
+    <li>确保父容器的父元素也具有足够高度（如 <code class="inline">html, body { height: 100% }</code>）</li>
+  </ul>
+
+  <h3>Q：<code class="inline">justify-content</code> 和 <code class="inline">align-items</code> 的方向会变吗？</h3>
+  <p>会。当设置 <code class="inline">flex-direction: column</code> 时，主轴变为垂直方向，交叉轴变为水平方向。此时：</p>
+  <ul>
+    <li><code class="inline">justify-content: center</code> 控制垂直居中</li>
+    <li><code class="inline">align-items: center</code> 控制水平居中</li>
+  </ul>
+  <p>但最终的视觉效果（水平垂直居中）与默认 <code class="inline">flex-direction: row</code> 一致。</p>
+
+  <h3>Q：子元素可以使用 <code class="inline">align-self</code> 覆盖对齐吗？</h3>
+  <p>可以。单个子元素可通过 <code class="inline">align-self</code> 属性覆盖父容器的 <code class="inline">align-items</code> 设置，实现独立的交叉轴对齐。</p>
+
+  <!-- ====== 8. 浏览器兼容性 ====== -->
+  <h2>8. 浏览器兼容性</h2>
+  <p>Flexbox 布局在现代浏览器中具有广泛支持：</p>
+  <table class="prop-table">
+    <thead>
+      <tr>
+        <th>浏览器</th>
+        <th>最低支持版本</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Chrome</td><td>29+</td></tr>
+      <tr><td>Firefox</td><td>28+</td></tr>
+      <tr><td>Safari</td><td>9+</td></tr>
+      <tr><td>Edge</td><td>12+</td></tr>
+      <tr><td>iOS Safari</td><td>9+</td></tr>
+      <tr><td>Android Browser</td><td>4.4+</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

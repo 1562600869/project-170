@@ -1,0 +1,227 @@
+/* ============================================
+   Flexbox 水平垂直居中布局 - 样式文件
+   ============================================ */
+
+/* ---------- 重置与基础样式 ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: #333;
+  background-color: #f5f7fa;
+  line-height: 1.6;
+  padding: 40px 20px;
+}
+
+/* ---------- 文档排版 ---------- */
+.doc-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.doc-wrapper h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #1a1a2e;
+}
+
+.doc-wrapper h2 {
+  font-size: 22px;
+  margin-top: 36px;
+  margin-bottom: 12px;
+  color: #16213e;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 6px;
+}
+
+.doc-wrapper h3 {
+  font-size: 17px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: #0f3460;
+}
+
+.doc-wrapper p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.doc-wrapper ul {
+  margin-left: 24px;
+  margin-bottom: 14px;
+}
+
+.doc-wrapper li {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+/* 代码块 */
+.code-block {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 14px 0 20px;
+  overflow-x: auto;
+  font-family: "Fira Code", "Source Code Pro", Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.code-block .comment {
+  color: #6c7086;
+}
+
+.code-block .property {
+  color: #89b4fa;
+}
+
+.code-block .value {
+  color: #a6e3a1;
+}
+
+.code-block .selector {
+  color: #f38ba8;
+}
+
+.code-block .tag {
+  color: #fab387;
+}
+
+.code-block .attr {
+  color: #f9e2af;
+}
+
+.code-block .string {
+  color: #a6e3a1;
+}
+
+/* 行内代码 */
+code.inline {
+  background-color: #e8edf3;
+  color: #d6336c;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: "Fira Code", "Source Code Pro", Consolas, monospace;
+  font-size: 13.5px;
+}
+
+/* 表格 */
+.prop-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 20px;
+  font-size: 14px;
+}
+
+.prop-table th,
+.prop-table td {
+  border: 1px solid #d0d7de;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.prop-table th {
+  background-color: #e9ecef;
+  font-weight: 600;
+  color: #16213e;
+}
+
+.prop-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+/* 提示框 */
+.tip-box {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.tip-box strong {
+  color: #1565c0;
+}
+
+/* ---------- 示例演示区域 ---------- */
+.demo-section {
+  margin: 20px 0 30px;
+}
+
+.demo-label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   核心布局类 —— 文档所描述的 class
+   ============================================ */
+
+/*
+ * .flex-center  —— 父容器
+ * 功能：使用 Flexbox 实现水平与垂直方向的完全居中
+ */
+.flex-center {
+  display: flex;
+  justify-content: center; /* 主轴（水平）居中 */
+  align-items: center;     /* 交叉轴（垂直）居中 */
+}
+
+/*
+ * .flex-item  —— 子元素
+ * 功能：作为 flex 子项的基础样式
+ */
+.flex-item {
+  /* flex 子项无需额外的 flex 属性即可被父容器居中 */
+}
+
+/* ---------- 演示专用修饰（仅用于可视化展示） ---------- */
+
+/* 演示容器的可见边界 */
+.demo-container {
+  border: 2px dashed #90a4ae;
+  border-radius: 8px;
+  background-color: #fff;
+  min-height: 220px;
+}
+
+/* 演示子元素的可见样式 */
+.demo-item {
+  background-color: #5c6bc0;
+  color: #fff;
+  padding: 16px 28px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 多子元素时的不同颜色 */
+.demo-item:nth-child(2) {
+  background-color: #26a69a;
+}
+
+.demo-item:nth-child(3) {
+  background-color: #ef5350;
+}
+
+/* 全屏高度容器（用于演示全页居中） */
+.full-height {
+  height: 100vh;
+}
+
+/* 固定高度容器（用于演示区域） */
+.fixed-height {
+  height: 280px;
+}
