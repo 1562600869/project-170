@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox 水平垂直居中布局 - 使用文档</title>
+  <style>
+    /* ========== 文档页面样式 ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; color: #333; line-height: 1.8; padding: 40px 20px; background: #f5f7fa; }
+    .doc-container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 48px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 28px; text-align: center; margin-bottom: 8px; color: #1a1a2e; }
+    .subtitle { text-align: center; color: #888; margin-bottom: 40px; font-size: 14px; }
+    h2 { font-size: 20px; color: #1a1a2e; margin: 36px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #4f8cff; }
+    h3 { font-size: 16px; color: #444; margin: 20px 0 10px; }
+    p { margin-bottom: 12px; }
+    code { background: #f0f2f5; padding: 2px 8px; border-radius: 4px; font-size: 13px; color: #d63384; font-family: "Fira Code", monospace; }
+    pre { background: #1e1e2e; color: #cdd6f4; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 16px 0 20px; font-size: 13px; line-height: 1.6; }
+    pre code { background: none; color: inherit; padding: 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+    th, td { padding: 10px 16px; text-align: left; border: 1px solid #e0e0e0; }
+    th { background: #4f8cff; color: #fff; font-weight: 500; }
+    tr:nth-child(even) { background: #f9fafe; }
+    .demo-box { border: 2px dashed #4f8cff; border-radius: 8px; padding: 16px; margin: 16px 0 24px; background: #fafbff; }
+    .demo-box h4 { font-size: 14px; color: #4f8cff; margin-bottom: 12px; }
+    .badge { display: inline-block; background: #4f8cff; color: #fff; font-size: 12px; padding: 2px 10px; border-radius: 12px; margin-left: 8px; vertical-align: middle; }
+
+    /* ========== 以下为示例用的 Flexbox 样式 ========== */
+
+    /* --- 父容器 class: flex-center-container --- */
+    .flex-center-container {
+      display: flex;
+      align-items: center;       /* 垂直方向居中 */
+      justify-content: center;   /* 水平方向居中 */
+    }
+
+    /* --- 子元素 class: flex-center-item --- */
+    .flex-center-item {
+      /* 子元素自身无需额外居中设置，由父容器统一控制 */
+    }
+  </style>
+</head>
+<body>
+
+<div class="doc-container">
+
+  <h1>Flexbox 水平垂直居中布局</h1>
+  <p class="subtitle">HTML / CSS 使用文档 &mdash; 父容器与子元素的 Class 命名及关键属性设置</p>
+
+  <!-- ===== 1. 概述 ===== -->
+  <h2>1. 概述</h2>
+  <p>
+    Flexbox（弹性盒布局）是实现元素水平与垂直居中最简洁、最推荐的 CSS 方案之一。
+    只需在<strong>父容器</strong>上设置两个关键属性，即可让任意数量的子元素自动居中，无需计算宽高或使用负 margin。
+  </p>
+
+  <!-- ===== 2. Class 命名规范 ===== -->
+  <h2>2. Class 命名规范</h2>
+
+  <table>
+    <tr>
+      <th>角色</th>
+      <th>Class 名称</th>
+      <th>说明</th>
+    </tr>
+    <tr>
+      <td>父容器</td>
+      <td><code>.flex-center-container</code></td>
+      <td>承载子元素的 Flex 容器，负责声明居中行为</td>
+    </tr>
+    <tr>
+      <td>子元素</td>
+      <td><code>.flex-center-item</code></td>
+      <td>需要被居中的内容块，作为 Flex 子项存在</td>
+    </tr>
+  </table>
+
+  <p>命名遵循 BEM 简化风格：<code>flex</code> 表示布局类型，<code>center</code> 表示对齐意图，<code>container</code> / <code>item</code> 区分角色。</p>
+
+  <!-- ===== 3. 关键属性说明 ===== -->
+  <h2>3. 关键属性说明</h2>
+
+  <h3>3.1 父容器需设置的属性</h3>
+
+  <pre><code>.flex-center-container {
+  display: flex;             /* 1. 启用 Flexbox 布局 */
+  align-items: center;       /* 2. 交叉轴（垂直方向）居中对齐 */
+  justify-content: center;   /* 3. 主轴（水平方向）居中对齐 */
+}</code></pre>
+
+  <table>
+    <tr>
+      <th>属性</th>
+      <th>值</th>
+      <th>作用</th>
+    </tr>
+    <tr>
+      <td><code>display</code></td>
+      <td><code>flex</code></td>
+      <td>将元素声明为 Flex 容器，其直接子元素自动成为 Flex 子项</td>
+    </tr>
+    <tr>
+      <td><code>align-items</code></td>
+      <td><code>center</code></td>
+      <td>控制子项在<strong>交叉轴</strong>（默认即垂直方向）上的对齐方式，<code>center</code> 使子项垂直居中</td>
+    </tr>
+    <tr>
+      <td><code>justify-content</code></td>
+      <td><code>center</code></td>
+      <td>控制子项在<strong>主轴</strong>（默认即水平方向）上的对齐方式，<code>center</code> 使子项水平居中</td>
+    </tr>
+  </table>
+
+  <h3>3.2 子元素无需额外设置</h3>
+  <p>
+    子元素 class <code>.flex-center-item</code> 在此场景下<strong>不需要</strong>设置任何定位或居中属性。
+    居中行为完全由父容器的 <code>align-items</code> 和 <code>justify-content</code> 控制。
+    添加该 class 的目的是提供语义标记，方便后续针对性样式扩展。
+  </p>
+
+  <!-- ===== 4. 完整示例代码 ===== -->
+  <h2>4. 完整示例代码</h2>
+
+  <h3>4.1 HTML 结构</h3>
+  <pre><code>&lt;div class="flex-center-container"&gt;
+  &lt;div class="flex-center-item"&gt;居中内容&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <h3>4.2 CSS 样式</h3>
+  <pre><code>/* 父容器 —— Flex 居中容器 */
+.flex-center-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400px;           /* 容器需要明确的高度，否则垂直居中不可见 */
+  background: #f0f4ff;
+  border-radius: 8px;
+}
+
+/* 子元素 —— Flex 居中项 */
+.flex-center-item {
+  padding: 24px 48px;
+  background: #4f8cff;
+  color: #fff;
+  font-size: 18px;
+  border-radius: 6px;
+}</code></pre>
+
+  <h3>4.3 运行效果</h3>
+  <div class="demo-box">
+    <h4>单子元素居中效果</h4>
+    <div class="flex-center-container" style="height: 260px; background: #f0f4ff; border-radius: 8px;">
+      <div class="flex-center-item" style="padding: 24px 48px; background: #4f8cff; color: #fff; font-size: 18px; border-radius: 6px;">
+        居中内容
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. 多子元素示例 ===== -->
+  <h2>5. 多子元素居中</h2>
+  <p>
+    当容器内放置多个子元素时，<code>justify-content: center</code> 会将所有子项作为整体在主轴方向居中排列，
+    <code>align-items: center</code> 则保证每个子项在交叉轴上各自居中。
+  </p>
+
+  <h3>5.1 HTML 结构</h3>
+  <pre><code>&lt;div class="flex-center-container"&gt;
+  &lt;div class="flex-center-item"&gt;子项 A&lt;/div&gt;
+  &lt;div class="flex-center-item"&gt;子项 B&lt;/div&gt;
+  &lt;div class="flex-center-item"&gt;子项 C&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <h3>5.2 运行效果</h3>
+  <div class="demo-box">
+    <h4>多子元素居中效果</h4>
+    <div class="flex-center-container" style="height: 260px; background: #f0f4ff; border-radius: 8px;">
+      <div class="flex-center-item" style="padding: 24px 32px; background: #4f8cff; color: #fff; font-size: 16px; border-radius: 6px;">子项 A</div>
+      <div class="flex-center-item" style="padding: 24px 32px; background: #36b37e; color: #fff; font-size: 16px; border-radius: 6px;">子项 B</div>
+      <div class="flex-center-item" style="padding: 24px 32px; background: #ff6b6b; color: #fff; font-size: 16px; border-radius: 6px;">子项 C</div>
+    </div>
+  </div>
+
+  <!-- ===== 6. 注意事项 ===== -->
+  <h2>6. 注意事项</h2>
+  <ul style="padding-left: 20px; margin-bottom: 16px;">
+    <li>父容器必须设置<strong>明确的高度</strong>（如 <code>height: 100vh</code>），否则垂直居中效果不可见（容器高度由内容撑开，无多余空间可分配）。</li>
+    <li><code>align-items</code> 作用于交叉轴，<code>justify-content</code> 作用于主轴。如果通过 <code>flex-direction</code> 改变了主轴方向，两者的作用轴也会相应交换。</li>
+    <li>居中由父容器统一控制，子元素 <code>.flex-center-item</code> 无需设置 <code>margin: auto</code> 等居中手段。</li>
+  </ul>
+
+</div>
+
+</body>
+</html>
